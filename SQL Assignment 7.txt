@@ -1,0 +1,52 @@
+use Assignment;
+
+create table Employee (
+ Emp_Id INT PRIMARY KEY,
+    Emp_Name Varchar(50),
+    Salary int,
+    Department Varchar(30)
+);
+
+insert into Employee values (001,'Deepak',20000,'Sales'),(002,'Ganesh',22000,'Sales'),
+(003,'Dharun',30000,'hr'),(004,'Siva',32000,'hr'),(005,'Ram',45000,'Manager'),
+(006,'Sakthi',75000,'CEO');
+
+select *from Employee;
+
+Select Salary From Employee Where Emp_Id = 004;
+
+Delimiter //
+
+Create Function GetEmpRole(Salary INT)
+Returns Varchar(30)
+Deterministic
+Begin
+    Declare emp_role Varchar(30);
+
+    If Salary >= 70000 then
+        Set emp_role = 'CEO';
+    ElseIf Salary >= 45000 THEN
+        Set emp_role = 'Manager';
+    elseif Salary >= 30000 THEN
+        Set emp_role = 'Hr';
+    else
+        Set emp_role = 'Sales';
+    end if;
+
+    Return emp_role;
+End //
+
+Delimiter ;
+
+
+Select GetEmpRole(45000);
+
+
+Expected Results
+1.
+# Salary
+  32000
+
+2.# GetEmpRole(45000)
+      Manager
+
